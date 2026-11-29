@@ -44,6 +44,21 @@ class RutasApiIntegracionTest {
     }
 
     @Test
+    @DisplayName("Validación con usuarios: la opción «sin escaleras» se destaca y la página avisa si la ruta usa escaleras")
+    void opcionSinEscalerasVisible() throws Exception {
+        mvc.perform(get("/index.html"))
+                .andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.content()
+                        .string(org.hamcrest.Matchers.allOf(
+                                org.hamcrest.Matchers.containsString("<fieldset class=\"opcion-accesible\">"),
+                                org.hamcrest.Matchers.containsString("¿Necesitas evitar escaleras?"))));
+        mvc.perform(get("/app.js"))
+                .andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers.content()
+                        .string(org.hamcrest.Matchers.containsString("Esta ruta usa escaleras")));
+    }
+
+    @Test
     @DisplayName("HU-03: de la Entrada al Bloque B sin escaleras no pasa por ninguna escalera")
     void recorridoSinEscaleras() throws Exception {
         mvc.perform(get("/api/recorridos")

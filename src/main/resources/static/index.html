@@ -28,10 +28,14 @@
                 <option value="">Elige el destino</option>
             </select>
 
-            <label class="casilla">
-                <input type="checkbox" id="sinEscaleras" name="sinEscaleras">
-                Sin escaleras
-            </label>
+            <fieldset class="opcion-accesible">
+                <legend>¿Necesitas evitar escaleras?</legend>
+                <label class="casilla">
+                    <input type="checkbox" id="sinEscaleras" name="sinEscaleras" aria-describedby="ayuda-escaleras">
+                    Sin escaleras
+                </label>
+                <p id="ayuda-escaleras" class="ayuda">Márcalo si vas en silla de ruedas, con muletas o con un coche de bebé: el recorrido solo usará rampas y tramos planos.</p>
+            </fieldset>
 
             <button type="submit">Buscar recorrido</button>
         </form>
