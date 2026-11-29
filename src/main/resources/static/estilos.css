@@ -84,6 +84,26 @@ select { margin-bottom: .6rem; }
     margin: .2rem 0 .8rem;
 }
 .casilla input { width: 1.15rem; height: 1.15rem; }
+.opcion-accesible {
+    border: 2px solid var(--rampa);
+    border-radius: 6px;
+    padding: .6rem .8rem .7rem;
+    margin: .2rem 0 1rem;
+    background: #eef6f2;
+}
+.opcion-accesible legend {
+    font-weight: 600;
+    padding: 0 .3rem;
+}
+.opcion-accesible .casilla { margin: .1rem 0 .3rem; font-size: 1.05rem; }
+.opcion-accesible .ayuda { margin: 0; font-size: .88rem; color: var(--suave); }
+.alerta {
+    border-left: 4px solid var(--escalera);
+    background: #fbf0ea;
+    padding: .4rem .6rem;
+    margin: .4rem 0 .6rem;
+    font-weight: 500;
+}
 button {
     background: var(--tinta);
     color: #fff;

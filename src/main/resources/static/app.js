@@ -153,8 +153,13 @@ formulario.addEventListener('submit', async (evento) => {
         const pasos = datos.tramos.map((t, i) => `
             <li>${escapar(datos.lugares[i].nombre)} → ${escapar(datos.lugares[i + 1].nombre)}
                 <span class="tramo">${TIPOS[t.tipo]}, ${t.metros} m</span></li>`).join('');
+        const usaEscaleras = datos.tramos.some(t => t.tipo === 'ESCALERA');
+        const avisoEscaleras = usaEscaleras && !formulario.sinEscaleras.checked
+            ? '<p class="alerta">Esta ruta usa escaleras. Si no puedes usarlas, marca «Sin escaleras» y busca otra vez.</p>'
+            : '';
         mostrar(`
             <p class="ok-titulo">Recorrido encontrado: ${datos.metrosTotales} m</p>
+            ${avisoEscaleras}
             <ol>${pasos}</ol>
             <p class="nota">${escapar(datos.aviso)}</p>`);
     } catch {
