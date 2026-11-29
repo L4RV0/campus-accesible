@@ -12,7 +12,7 @@ Fecha: 26/11/2026, actualizado el 28/11/2026 para coincidir con `main` (HU-01 a 
 | Preferencias | Restricciones solicitadas al buscar una ruta. Actualmente solo `sinEscaleras`. |
 | Recorrido | Lugares y tramos ordenados que llevan del origen al destino; incluye distancia total. |
 | Barrera | Obstáculo observado que puede impedir el paso. Todavía no equivale a un cierre confirmado. |
-| Incidencia | Reporte asociado a un tramo. HU-06 añade identificador, descripción, estado REPORTADA y fecha. |
+| Incidencia | Reporte asociado a un tramo, con identificador INC-###, descripción, estado y fechas de reporte y revisión. |
 | Validación | Decisión del gestor que confirma una barrera y cierra el tramo. Implementada en HU-07. |
 | Rechazo | Decisión del gestor que descarta el reporte sin modificar el tramo. Implementado en HU-07. |
 | Resolución | Cierre del seguimiento de una incidencia validada. Pendiente de HU-09. |
