@@ -10,7 +10,7 @@ El campus ficticio tiene ocho lugares y once tramos fijos. Se necesita demostrar
 
 Conservar `MapaCampusEnMemoria` detrás de `IMapaRepository` y `IncidenciaRepositoryEnMemoria` detrás de `IIncidenciaRepository`. `GestorIncidencias` implementa `IGestorIncidencias`; el controlador usa ese puerto. `ConfiguracionComponentes` conecta las implementaciones e inyecta un `Clock` con zona America/Guayaquil.
 
-En la versión revisada, el repositorio de incidencias usa `ArrayList<Incidencia>` y métodos sincronizados. `Incidencia` es una clase con `id: String`, `fechaReporte: LocalDateTime` y `fechaRevision: LocalDateTime`, inicialmente nula. Se crea en REPORTADA. Las operaciones de validar, rechazar y resolver siguen pendientes.
+En la versión revisada, el repositorio de incidencias usa `ArrayList<Incidencia>` y métodos sincronizados. `Incidencia` es una clase con `id: String`, `fechaReporte: LocalDateTime` y `fechaRevision: LocalDateTime`, inicialmente nula. Se crea en REPORTADA. Validar y rechazar se implementaron en HU-07; resolver sigue pendiente (HU-09).
 
 ## Alternativas consideradas
 
@@ -22,12 +22,10 @@ En la versión revisada, el repositorio de incidencias usa `ArrayList<Incidencia
 
 El prototipo arranca sin servicios adicionales y permite pruebas aisladas. Los reportes se pierden al reiniciar, el consumo de memoria aumenta con los reportes y cada instancia mantiene datos independientes. Los puertos permiten sustituir el almacenamiento sin acoplar dominio y aplicación a Spring.
 
-La sincronización de métodos individuales no hace atómica una operación compuesta. En la base original del PR #15 se detectó que dos reportes concurrentes podían recibir el mismo ID calculado con `todas().size() + 1` y uno sobrescribía al otro. Jeremy lo corrigió en `992cea8`: `GestorIncidencias` usa `AtomicLong.incrementAndGet()` y la prueba `reportesSimultaneos` comprueba IDs distintos y dos reportes almacenados. Esta solución corresponde al único servicio y repositorio en memoria de la aplicación; no define IDs distribuidos ni persistentes entre reinicios. El PR #16 en `1e132ea` aún contiene la base anterior y debe actualizarse al integrar el #15.
-
-HU-07 y HU-09 deberán preservar consistencia entre estado de la incidencia y disponibilidad del tramo. Resolver una incidencia no debe reabrir un tramo que aún tenga otra incidencia validada; la convivencia con cierres temporales se definirá en HU-10.
+La sincronización de métodos individuales no hace atómica una operación compuesta. En la base original del PR #15 se detectó que dos reportes concurrentes podían recibir el mismo ID calculado con `todas().size() + 1` y uno sobrescribía al otro. Jeremy lo corrigió en `992cea8`: `GestorIncidencias` usa `AtomicLong.incrementAndGet()` y la prueba `reportesSimultaneos` comprueba IDs distintos y dos reportes almacenados. Esta solución corresponde al único servicio y repositorio en memoria de la aplicación; no define IDs distribuidos ni persistentes entre reinicios. **Riesgo resuelto en HU-07 y HU-10 (actualizado el 28/11/2026).** Validar una incidencia y cerrar su tramo ya no son dos pasos que puedan intercalarse: `GestorIncidencias.validar` y `rechazar` son `synchronized`, así que dos gestores que actúan a la vez nunca dejan una incidencia validada con el tramo abierto. En HU-10, la revisión de Erick encontró que la lista de cierres de un `Tramo` se leía mientras otro hilo la modificaba; se cambió a `CopyOnWriteArrayList` y la prueba `cierresConcurrentesConConsultas` lo comprueba. Queda para HU-09 que resolver una incidencia no reabra un tramo con otra incidencia validada o con un cierre temporal vigente.
 
 ## Verificación
 
 `GestorIncidenciasTest.reporteValido` verifica fecha, estado y almacenamiento; `reporteNoCierraElTramo` protege la disponibilidad. `IncidenciasApiIntegracionTest.reporteSinValidarNoCambiaLaRuta` comprueba el recorrido por HTTP. `ArquitecturaTest` comprueba dependencias de capas.
 
-La revisión de `1e132ea` ejecutó `mvnw verify`: 35 pruebas, 0 fallos y 0 errores. La revisión posterior de la corrección de HU-06 en `992cea8` ejecutó el mismo comando: 32 pruebas, 0 fallos y 0 errores, incluida `reportesSimultaneos`. Son ramas distintas; el conteo combinado deberá verificarse después de integrarlas.
+Verificación del 28/11/2026 sobre la rama de este cambio, con `main` después de HU-07, HU-10 y la mejora de la validación: `mvnw verify` ejecutó 59 pruebas, con 0 fallos y 0 errores (comprobado también por Ángel en su revisión del PR #24). Las verificaciones anteriores (35 pruebas en `1e132ea` y 32 en `992cea8`) corresponden a ramas que ya se integraron.
