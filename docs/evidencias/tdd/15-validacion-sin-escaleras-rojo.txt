@@ -1,0 +1,312 @@
+WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+WARNING: sun.misc.Unsafe::staticFieldBase has been called by com.google.inject.internal.aop.HiddenClassDefiner (file:/C:/Users/Administrator/.m2/wrapper/dists/apache-maven-3.9.11/a2d47e15/lib/guice-5.1.0-classes.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.inject.internal.aop.HiddenClassDefiner
+WARNING: sun.misc.Unsafe::staticFieldBase will be removed in a future release
+19:17:34.591 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [ec.campus.accesible.api.RutasApiIntegracionTest]: RutasApiIntegracionTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+19:17:34.852 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration ec.campus.accesible.CampusAccesibleApp for test class ec.campus.accesible.api.RutasApiIntegracionTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-11-28T19:17:35.486-05:00  INFO 19828 --- [campus-accesible] [           main] e.c.a.api.RutasApiIntegracionTest        : Starting RutasApiIntegracionTest using Java 25.0.1 with PID 19828 (started by Administrator in C:\Users\Administrator\Documents\Tarea modelado EXPOSICION\campus-accesible)
+2026-11-28T19:17:35.488-05:00  INFO 19828 --- [campus-accesible] [           main] e.c.a.api.RutasApiIntegracionTest        : No active profile set, falling back to 1 default profile: "default"
+2026-11-28T19:17:36.803-05:00  INFO 19828 --- [campus-accesible] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-11-28T19:17:37.423-05:00  INFO 19828 --- [campus-accesible] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-11-28T19:17:37.424-05:00  INFO 19828 --- [campus-accesible] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-11-28T19:17:37.435-05:00  INFO 19828 --- [campus-accesible] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+2026-11-28T19:17:37.446-05:00  INFO 19828 --- [campus-accesible] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 21 ms
+2026-11-28T19:17:37.529-05:00  INFO 19828 --- [campus-accesible] [           main] e.c.a.api.RutasApiIntegracionTest        : Started RutasApiIntegracionTest in 2.463 seconds (process running for 4.341)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (C:\Users\Administrator\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+
+MockHttpServletRequest:
+      HTTP Method = GET
+      Request URI = /index.html
+       Parameters = {}
+          Headers = []
+             Body = null
+    Session Attrs = {}
+
+Handler:
+             Type = org.springframework.web.servlet.resource.ResourceHttpRequestHandler
+
+Async:
+    Async started = false
+     Async result = null
+
+Resolved Exception:
+             Type = null
+
+ModelAndView:
+        View name = null
+             View = null
+            Model = null
+
+FlashMap:
+       Attributes = null
+
+MockHttpServletResponse:
+           Status = 200
+    Error message = null
+          Headers = [Vary:"Origin", "Access-Control-Request-Method", "Access-Control-Request-Headers", Last-Modified:"Thu, 26 Nov 2026 20:24:58 GMT", Content-Type:"text/html", Accept-Ranges:"bytes", Content-Length:"2788"]
+     Content type = text/html
+             Body = <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CampusAccesible · Rutas del campus</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#planificar">Saltar al formulario</a>
+
+<header class="cabecera">
+    <h1>CampusAccesible</h1>
+    <p>Planifica tu recorrido dentro del campus y evita los tramos que no puedes usar.</p>
+</header>
+
+<main>
+    <section class="panel" id="planificar" aria-labelledby="titulo-planificar">
+        <h2 id="titulo-planificar">¿A dónde vas?</h2>
+        <form id="formulario" novalidate>
+            <label for="origen">Desde</label>
+            <select id="origen" name="origen" required>
+                <option value="">Elige el punto de partida</option>
+            </select>
+
+            <label for="destino">Hasta</label>
+            <select id="destino" name="destino" required>
+                <option value="">Elige el destino</option>
+            </select>
+
+            <label class="casilla">
+                <input type="checkbox" id="sinEscaleras" name="sinEscaleras">
+                Sin escaleras
+            </label>
+
+            <button type="submit">Buscar recorrido</button>
+        </form>
+
+        <div id="resultado" class="resultado" role="status" aria-live="polite">
+            <p class="vacio">Elige un origen y un destino para ver el recorrido.</p>
+        </div>
+    </section>
+
+    <section class="panel mapa" aria-labelledby="titulo-mapa">
+        <h2 id="titulo-mapa">Mapa esquemático</h2>
+        <ul class="leyenda" aria-label="Leyenda">
+            <li><span class="muestra plano"></span> Plano</li>
+            <li><span class="muestra rampa"></span> Rampa</li>
+            <li><span class="muestra escalera"></span> Escalera</li>
+            <li><span class="muestra cerrado"></span> Cerrado �??</li>
+            <li><span class="muestra ruta"></span> Tu recorrido</li>
+        </ul>
+        <svg id="mapa" viewBox="0 0 900 420" role="img"
+             aria-labelledby="titulo-mapa desc-mapa">
+            <desc id="desc-mapa">Mapa del campus ficticio con sus lugares y los tramos que los unen.
+                La lista de tramos debajo del mapa tiene la misma información en texto.</desc>
+        </svg>
+        <details>
+            <summary>Ver los tramos como lista</summary>
+            <ul id="lista-tramos"></ul>
+        </details>
+    </section>
+</main>
+
+<footer class="aviso">
+    Prototipo académico con un campus y datos <strong>ficticios</strong>.
+    Los recorridos son orientativos y no certifican la seguridad física de la ruta.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
+
+    Forwarded URL = null
+   Redirected URL = null
+          Cookies = []
+[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 4.454 s <<< FAILURE! -- in ec.campus.accesible.api.RutasApiIntegracionTest
+[ERROR] ec.campus.accesible.api.RutasApiIntegracionTest.opcionSinEscalerasVisible -- Time elapsed: 0.015 s <<< FAILURE!
+java.lang.AssertionError: 
+Response content
+Expected: (a string containing "<fieldset class=\"opcion-accesible\">" and a string containing "�Necesitas evitar escaleras?")
+     but: a string containing "<fieldset class=\"opcion-accesible\">" was "<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CampusAccesible · Rutas del campus</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#planificar">Saltar al formulario</a>
+
+<header class="cabecera">
+    <h1>CampusAccesible</h1>
+    <p>Planifica tu recorrido dentro del campus y evita los tramos que no puedes usar.</p>
+</header>
+
+<main>
+    <section class="panel" id="planificar" aria-labelledby="titulo-planificar">
+        <h2 id="titulo-planificar">¿A dónde vas?</h2>
+        <form id="formulario" novalidate>
+            <label for="origen">Desde</label>
+            <select id="origen" name="origen" required>
+                <option value="">Elige el punto de partida</option>
+            </select>
+
+            <label for="destino">Hasta</label>
+            <select id="destino" name="destino" required>
+                <option value="">Elige el destino</option>
+            </select>
+
+            <label class="casilla">
+                <input type="checkbox" id="sinEscaleras" name="sinEscaleras">
+                Sin escaleras
+            </label>
+
+            <button type="submit">Buscar recorrido</button>
+        </form>
+
+        <div id="resultado" class="resultado" role="status" aria-live="polite">
+            <p class="vacio">Elige un origen y un destino para ver el recorrido.</p>
+        </div>
+    </section>
+
+    <section class="panel mapa" aria-labelledby="titulo-mapa">
+        <h2 id="titulo-mapa">Mapa esquemático</h2>
+        <ul class="leyenda" aria-label="Leyenda">
+            <li><span class="muestra plano"></span> Plano</li>
+            <li><span class="muestra rampa"></span> Rampa</li>
+            <li><span class="muestra escalera"></span> Escalera</li>
+            <li><span class="muestra cerrado"></span> Cerrado �??</li>
+            <li><span class="muestra ruta"></span> Tu recorrido</li>
+        </ul>
+        <svg id="mapa" viewBox="0 0 900 420" role="img"
+             aria-labelledby="titulo-mapa desc-mapa">
+            <desc id="desc-mapa">Mapa del campus ficticio con sus lugares y los tramos que los unen.
+                La lista de tramos debajo del mapa tiene la misma información en texto.</desc>
+        </svg>
+        <details>
+            <summary>Ver los tramos como lista</summary>
+            <ul id="lista-tramos"></ul>
+        </details>
+    </section>
+</main>
+
+<footer class="aviso">
+    Prototipo académico con un campus y datos <strong>ficticios</strong>.
+    Los recorridos son orientativos y no certifican la seguridad física de la ruta.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
+"
+	at org.hamcrest.MatcherAssert.assertThat(MatcherAssert.java:20)
+	at org.springframework.test.web.servlet.result.ContentResultMatchers.lambda$string$3(ContentResultMatchers.java:141)
+	at org.springframework.test.web.servlet.MockMvc$1.andExpect(MockMvc.java:214)
+	at ec.campus.accesible.api.RutasApiIntegracionTest.opcionSinEscalerasVisible(RutasApiIntegracionTest.java:51)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+
+[ERROR] Failures: 
+[ERROR]   RutasApiIntegracionTest.opcionSinEscalerasVisible:51 Response content
+Expected: (a string containing "<fieldset class=\"opcion-accesible\">" and a string containing "�Necesitas evitar escaleras?")
+     but: a string containing "<fieldset class=\"opcion-accesible\">" was "<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CampusAccesible · Rutas del campus</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#planificar">Saltar al formulario</a>
+
+<header class="cabecera">
+    <h1>CampusAccesible</h1>
+    <p>Planifica tu recorrido dentro del campus y evita los tramos que no puedes usar.</p>
+</header>
+
+<main>
+    <section class="panel" id="planificar" aria-labelledby="titulo-planificar">
+        <h2 id="titulo-planificar">¿A dónde vas?</h2>
+        <form id="formulario" novalidate>
+            <label for="origen">Desde</label>
+            <select id="origen" name="origen" required>
+                <option value="">Elige el punto de partida</option>
+            </select>
+
+            <label for="destino">Hasta</label>
+            <select id="destino" name="destino" required>
+                <option value="">Elige el destino</option>
+            </select>
+
+            <label class="casilla">
+                <input type="checkbox" id="sinEscaleras" name="sinEscaleras">
+                Sin escaleras
+            </label>
+
+            <button type="submit">Buscar recorrido</button>
+        </form>
+
+        <div id="resultado" class="resultado" role="status" aria-live="polite">
+            <p class="vacio">Elige un origen y un destino para ver el recorrido.</p>
+        </div>
+    </section>
+
+    <section class="panel mapa" aria-labelledby="titulo-mapa">
+        <h2 id="titulo-mapa">Mapa esquemático</h2>
+        <ul class="leyenda" aria-label="Leyenda">
+            <li><span class="muestra plano"></span> Plano</li>
+            <li><span class="muestra rampa"></span> Rampa</li>
+            <li><span class="muestra escalera"></span> Escalera</li>
+            <li><span class="muestra cerrado"></span> Cerrado �??</li>
+            <li><span class="muestra ruta"></span> Tu recorrido</li>
+        </ul>
+        <svg id="mapa" viewBox="0 0 900 420" role="img"
+             aria-labelledby="titulo-mapa desc-mapa">
+            <desc id="desc-mapa">Mapa del campus ficticio con sus lugares y los tramos que los unen.
+                La lista de tramos debajo del mapa tiene la misma información en texto.</desc>
+        </svg>
+        <details>
+            <summary>Ver los tramos como lista</summary>
+            <ul id="lista-tramos"></ul>
+        </details>
+    </section>
+</main>
+
+<footer class="aviso">
+    Prototipo académico con un campus y datos <strong>ficticios</strong>.
+    Los recorridos son orientativos y no certifican la seguridad física de la ruta.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
+"
+[ERROR] Tests run: 8, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test) on project campus-accesible: There are test failures.
+[ERROR] 
+[ERROR] See C:\Users\Administrator\Documents\Tarea modelado EXPOSICION\campus-accesible\target\surefire-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
