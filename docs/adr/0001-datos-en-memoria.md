@@ -28,4 +28,4 @@ La sincronización de métodos individuales no hace atómica una operación comp
 
 `GestorIncidenciasTest.reporteValido` verifica fecha, estado y almacenamiento; `reporteNoCierraElTramo` protege la disponibilidad. `IncidenciasApiIntegracionTest.reporteSinValidarNoCambiaLaRuta` comprueba el recorrido por HTTP. `ArquitecturaTest` comprueba dependencias de capas.
 
-La revisión de `1e132ea` ejecutó `mvnw verify`: 35 pruebas, 0 fallos y 0 errores. La revisión posterior de la corrección de HU-06 en `992cea8` ejecutó el mismo comando: 32 pruebas, 0 fallos y 0 errores, incluida `reportesSimultaneos`. Son ramas distintas; el conteo combinado deberá verificarse después de integrarlas.
+Verificación del 28/11/2026 sobre la rama de este cambio, con `main` después de HU-07, HU-10 y la mejora de la validación: `mvnw verify` ejecutó 59 pruebas, con 0 fallos y 0 errores (comprobado también por Ángel en su revisión del PR #24). Las verificaciones anteriores (35 pruebas en `1e132ea` y 32 en `992cea8`) corresponden a ramas que ya se integraron.

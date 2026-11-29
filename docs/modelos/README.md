@@ -26,9 +26,9 @@ Los participantes se llaman **Visitante** y **Gestor de infraestructura**, igual
 | Tramo existente | `IMapaRepository` / `MapaCampusEnMemoria.tramo` | Validación del reporte |
 | Pedir recorrido | `RutasController` → `IPlanificadorRutas` / `PlanificadorRutas.planificar` | Implementado |
 | Revisar / validar / rechazar | `IncidenciasController` → `GestorIncidencias.validar` / `rechazar` | Implementado (HU-07) |
-| Resolver / evaluar reapertura | Gestor de infraestructura; `RESUELTA` | HU-09 pendiente |
+| Resolver / evaluar reapertura | Gestor de infraestructura; `RESUELTA` | Pendiente (HU-09) |
 
-El BPMN es un proceso objetivo, no una interfaz ya disponible: HU-06 tiene API, pero el formulario web de reportes y la gestión posterior no están implementados en esta versión. Las etiquetas de negocio del BPMN se vinculan al código mediante esta tabla.
+El BPMN describe el proceso completo. Están implementados el reporte por la API (HU-06) y la validación o el rechazo del gestor (HU-07); faltan el formulario web para reportar y la resolución (HU-09). Las etiquetas de negocio del BPMN se vinculan al código mediante esta tabla.
 
 ## Multiplicidades y estados
 
@@ -36,7 +36,7 @@ El BPMN es un proceso objetivo, no una interfaz ya disponible: HU-06 tiene API, 
 - Cada Recorrido calculado contiene uno o más lugares y cero o más tramos. Un mismo Tramo puede formar parte de muchos recorridos: asociación `Recorrido "0..*" -- "0..*" Tramo`, sin propiedad exclusiva.
 - Con origen igual a destino hay un lugar y cero tramos. El planificador garantiza `lugares = tramos + 1`.
 - Cada Incidencia se asocia a un tramo existente; un tramo puede tener muchos reportes.
-- El enum ya contiene cuatro estados, pero solo la creación en REPORTADA está implementada. Las transiciones de gestión y el CierreTemporal son requisitos/propuestas pendientes.
+- El enum declara cuatro estados. Están implementados REPORTADA (HU-06), VALIDADA y RECHAZADA (HU-07), y los cierres temporales con `CierreTemporal` (HU-10). Queda pendiente RESUELTA (HU-09) y el formulario web para reportar.
 
 ## Regenerar
 

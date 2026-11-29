@@ -39,11 +39,11 @@ Fecha: 26/11/2026, actualizado el 28/11/2026 para coincidir con `main` (HU-01 a 
 6. Solo se resolverá una incidencia VALIDADA (HU-09). No se reabrirá si queda otra validada pendiente.
 7. Un cierre temporal vigente impide usar el tramo y deja de aplicar solo al pasar la fecha de fin (HU-10). Cuando exista HU-09, resolver una incidencia no debe ignorar ese cierre.
 8. Para HU-10 se propone intervalo [inicio, fin): el inicio está incluido y el fin excluido. El equipo debe acordar el caso inicio = fin; el backlog solo exige rechazar fin anterior al inicio.
-9. El rol X-Rol: GESTOR es una simulación académica de autorización para las operaciones futuras del gestor; no son cuentas reales.
+9. El rol X-Rol: GESTOR es una simulación académica de autorización para las operaciones del gestor (validar, rechazar y programar cierres); no son cuentas reales.
 10. Se conservan los ocho lugares y once tramos. Los datos son ficticios y las rutas no certifican seguridad física.
 11. El prototipo guarda datos en memoria; reiniciarlo elimina los reportes.
 
-Las reglas 5 a 9 describen requisitos o propuestas pendientes; no son funcionalidades entregadas por HU-06.
+Implementado: reglas 1 a 5 y 7 (reportar, validar, rechazar y cierres temporales). Pendiente: la regla 6 (resolver, HU-09) y el formulario web para reportar barreras.
 
 ## Nombres compartidos con el C4 y el código
 
@@ -57,4 +57,4 @@ Las reglas 5 a 9 describen requisitos o propuestas pendientes; no son funcionali
 | Participantes BPMN / C4 | `Visitante` y `Gestor de infraestructura` |
 
 `Gestor de infraestructura` es una persona; `GestorIncidencias` es un servicio de aplicación. No deben confundirse.
-En la versión revisada, `Incidencia` es una clase, su `id` es `String`, y `fechaReporte` y `fechaRevision` son `LocalDateTime`. La fecha de revisión empieza en `null`; el reloj usa America/Guayaquil. El enum `EstadoIncidencia` ya declara REPORTADA, VALIDADA, RECHAZADA y RESUELTA, aunque solo la creación en REPORTADA está implementada.
+En la versión revisada, `Incidencia` es una clase, su `id` es `String`, y `fechaReporte` y `fechaRevision` son `LocalDateTime`. La fecha de revisión empieza en `null`; el reloj usa America/Guayaquil. El enum `EstadoIncidencia` ya declara REPORTADA, VALIDADA, RECHAZADA y RESUELTA. Están implementados REPORTADA, VALIDADA y RECHAZADA; RESUELTA queda para HU-09.
