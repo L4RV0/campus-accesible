@@ -95,7 +95,22 @@ Como gestor quiero ver en un solo lugar las incidencias reportadas y validadas, 
 
 ## 5. Estimación y prioridad
 
-Las estimaciones están en puntos de historia (Fibonacci). **Propuesta inicial, pendiente de Planning Poker.** Al estimar, anoten aquí qué valor dio cada uno en las historias donde no coincidieron y qué acordaron.
+Las estimaciones están en puntos de historia (Fibonacci: 1, 2, 3, 5, 8, 13), con HU-03 = 2 como referencia. HU-01 a HU-07 y HU-10 conservan la propuesta inicial del 26/11; se construyeron sin Planning Poker. Las cuatro pendientes (HU-08, HU-09, HU-11 y HU-12) se estimaron con Planning Poker el 28/11/2026, por WhatsApp: cada uno anotó su voto en privado y los tres lo enviaron a la vez.
+
+| Historia | 1.ª ronda (Ángel / Erick / Jeremy) | Revoto | Acordado | Propuesta inicial |
+|----------|-----------------------------------|--------|----------|-------------------|
+| HU-08 | 5 / 3 / 2 | 3 / 2 / 2 | **2** | 2 |
+| HU-09 | 1 / 5 / 5 | 3 / 5 / 5 | **5** | 3 |
+| HU-11 | 5 / 2 / 1 | 2 / 1 / 1 | **1** | 2 |
+| HU-12 | 8 / 3 / 3 | 5 / 3 / 3 | **3** | 3 |
+
+En la primera ronda no hubo acuerdo en ninguna historia, así que quien votó más alto y quien votó más bajo explicaron su voto antes de revotar:
+- **HU-08.** Ángel (5) pensaba que hacía falta una pantalla nueva para el visitante. Jeremy (2) señaló que la incidencia ya guarda la fecha de reporte y de revisión y rechaza las transiciones inválidas; solo falta el endpoint para consultarla.
+- **HU-09.** Ángel (1) la veía como agregar un estado, igual que validar. Erick (5) explicó que antes de reabrir el tramo hay que comprobar que no tenga otra incidencia validada, y que eso necesita varias pruebas nuevas. Por eso sube de 3 a 5.
+- **HU-11.** Ángel (5) pensaba que había que rehacer la lista del recorrido. Jeremy (1) mostró que la API ya devuelve tipo, metros y aviso, y que la página ya los muestra. Por eso baja de 2 a 1.
+- **HU-12.** Ángel (8) la veía como una pantalla nueva con filtro, orden y control de rol. Erick (3) señaló que el repositorio ya tiene `todas()`, así que en el backend basta con filtrar y ordenar; lo largo es la vista.
+
+En el revoto todas las diferencias quedaron en un escalón y se tomó el valor más repetido. Las razones técnicas se redactaron con ayuda de IA a partir del código actual. Captura del chat: [evidencias/planning-poker/2026-11-28-chat.png](evidencias/planning-poker/2026-11-28-chat.png).
 
 | ID | Historia | Criterios | Estimación | Prioridad | Dependencia | Incremento |
 |----|----------|-----------|------------|-----------|-------------|------------|
@@ -107,9 +122,9 @@ Las estimaciones están en puntos de historia (Fibonacci). **Propuesta inicial, 
 | HU-06 | Reportar una barrera | 3 | 3 | Must | HU-01 | 2 |
 | HU-07 | Validar o rechazar una incidencia | 3 | 5 | Must | HU-06, HU-04 | 2 |
 | HU-08 | Seguir el estado de un reporte | 2 | 2 | Should | HU-06 | 2 |
-| HU-09 | Marcar una incidencia como resuelta | 2 | 3 | Should | HU-07 | 2 |
+| HU-09 | Marcar una incidencia como resuelta | 2 | 5 | Should | HU-07 | 2 |
 | HU-10 | Cierre temporal de una rampa | 3 | 5 | Should | HU-04 | 3 |
-| HU-11 | Ver el detalle del recorrido | 2 | 2 | Could | HU-02 | 3 |
+| HU-11 | Ver el detalle del recorrido | 2 | 1 | Could | HU-02 | 3 |
 | HU-12 | Panel de incidencias abiertas | 2 | 3 | Could | HU-08 | 3 |
 
 **Won't (fuera de este MVP):** navegación con GPS, cuentas de usuario reales, aplicación móvil nativa y fotos adjuntas en los reportes.
