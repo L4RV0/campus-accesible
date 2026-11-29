@@ -10,7 +10,7 @@ El campus ficticio tiene ocho lugares y once tramos fijos. Se necesita demostrar
 
 Conservar `MapaCampusEnMemoria` detrás de `IMapaRepository` y `IncidenciaRepositoryEnMemoria` detrás de `IIncidenciaRepository`. `GestorIncidencias` implementa `IGestorIncidencias`; el controlador usa ese puerto. `ConfiguracionComponentes` conecta las implementaciones e inyecta un `Clock` con zona America/Guayaquil.
 
-En la versión revisada, el repositorio de incidencias usa `ArrayList<Incidencia>` y métodos sincronizados. `Incidencia` es una clase con `id: String`, `fechaReporte: LocalDateTime` y `fechaRevision: LocalDateTime`, inicialmente nula. Se crea en REPORTADA. Las operaciones de validar, rechazar y resolver siguen pendientes.
+En la versión revisada, el repositorio de incidencias usa `ArrayList<Incidencia>` y métodos sincronizados. `Incidencia` es una clase con `id: String`, `fechaReporte: LocalDateTime` y `fechaRevision: LocalDateTime`, inicialmente nula. Se crea en REPORTADA. Validar y rechazar se implementaron en HU-07; resolver sigue pendiente (HU-09).
 
 ## Alternativas consideradas
 
