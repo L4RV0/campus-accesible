@@ -14,7 +14,7 @@ skinparam packageBackgroundColor #FFFFFF
 skinparam packageBorderColor #ABB2AB
 skinparam dpi 160
 hide circle
-title Dominio de CampusAccesible (PR #16: 1e132ea)
+title Dominio de CampusAccesible (main, 28/11/2026)
 top to bottom direction
 class Lugar <<record>> {
   id : String
@@ -27,6 +27,8 @@ class Tramo {
   metros : int
   cerrado : boolean
   disponible() : boolean
+  disponibleEn(momento : LocalDateTime) : boolean
+  agregarCierre(cierre)
   cerrar() / abrir()
 }
 class Preferencias <<record>> {
@@ -38,13 +40,14 @@ class Recorrido <<record>> {
   tramos : List<Tramo>
   metrosTotales() : int
 }
-class Incidencia <<HU-06>> {
+class Incidencia {
   id : String
   tramoId : String
   descripcion : String
   estado : EstadoIncidencia
   fechaReporte : LocalDateTime
   fechaRevision : LocalDateTime [0..1]
+  validar(momento) / rechazar(momento)
 }
 enum TipoTramo {
   PLANO
@@ -59,10 +62,10 @@ enum EstadoIncidencia {
 }
 Tramo --> TipoTramo : tipo
 Incidencia --> EstadoIncidencia : estado
-class CierreTemporal <<propuesto: HU-10>> #FFF4DE {
-  inicio : Instant
-  fin : Instant
-  vigenteEn(fecha) : boolean
+class CierreTemporal <<record, HU-10>> {
+  inicio : LocalDateTime
+  fin : LocalDateTime
+  vigenteEn(momento) : boolean  // [inicio, fin)
 }
 Tramo "0..*" --> "1" Lugar : extremoA (por id)
 Tramo "0..*" --> "1" Lugar : extremoB (por id)
@@ -70,7 +73,7 @@ Recorrido "0..*" --> "1..*" Lugar : lugares en orden
 Recorrido "0..*" --> "0..*" Tramo : tramos en orden
 Preferencias ..> Tramo : evalúa tipo
 Incidencia "0..*" --> "1" Tramo : tramoId
-CierreTemporal "0..*" ..> "1" Tramo : rampa [propuesto]
+Tramo "1" *-- "0..*" CierreTemporal : cierres programados
 note bottom of Recorrido
   En resultados del planificador:
   lugares = tramos + 1.
@@ -78,10 +81,10 @@ note bottom of Recorrido
 end note
 note bottom of Incidencia
   Clase Java, no record.
-  fechaRevision = null al reportar.
-  HU-06 solo crea en REPORTADA.
-  Validación, revisión y resolución
-  quedan pendientes de HU-07 a HU-09.
+  fechaRevision = null hasta validar o rechazar.
+  Validar o rechazar fuera de REPORTADA
+  lanza TransicionInvalidaException (409).
+  RESUELTA queda para HU-09.
 end note
 
 note "Servicio de reporte: GestorIncidencias (IGestorIncidencias).\nPuerto: IIncidenciaRepository.\nAdaptador: IncidenciaRepositoryEnMemoria.\nSon componentes del C4; no entidades del dominio." as Componentes

@@ -14,30 +14,29 @@ skinparam packageBackgroundColor #FFFFFF
 skinparam packageBorderColor #ABB2AB
 skinparam dpi 160
 hide circle
-title Ciclo de una incidencia: objetivo de HU-06 a HU-09
+title Ciclo de una incidencia (main, 28/11/2026)
 left to right direction
 state REPORTADA #E6EEDB
-state VALIDADA #FFF4DE
-state RECHAZADA #FFF4DE
+state VALIDADA #E6EEDB
+state RECHAZADA #E6EEDB
 state RESUELTA #FFF4DE
-[*] --> REPORTADA : reportar [HU-06 en PR #15]
+[*] --> REPORTADA : reportar [HU-06]
 REPORTADA --> VALIDADA : gestor valida / cerrar tramo [HU-07]
 REPORTADA --> RECHAZADA : gestor rechaza / sin cierre [HU-07]
 VALIDADA --> RESUELTA : gestor resuelve [HU-09]
 RECHAZADA --> [*]
 RESUELTA --> [*]
 note bottom of VALIDADA
-  Estado y fecha de revisión: HU-08.
-  Acciones del gestor: X-Rol: GESTOR.
-  Resolver reabre solo si no queda
-  otra incidencia validada ni cierre vigente.
+  Validar y rechazar exigen X-Rol: GESTOR (403 sin él).
+  Al revisar se guarda la fecha de revisión.
+  Resolver (HU-09) reabrirá el tramo solo si no queda
+  otra incidencia validada ni un cierre vigente.
 end note
 note bottom of REPORTADA
-  Verde: comportamiento de PR #15.
-  Ocre: transiciones pendientes.
-  El enum ya declara los 4 estados.
-  Se exige rechazar transiciones no dibujadas
-  al implementar HU-07 a HU-09.
+  Verde: implementado (HU-06 y HU-07).
+  Ocre: pendiente (HU-09).
+  Cualquier transición no dibujada lanza
+  TransicionInvalidaException y la API responde 409.
 end note
 
 @enduml

@@ -1,7 +1,7 @@
 # Glosario, interesados y reglas del negocio
 
-Fecha: 26/11/2026. Versión alineada con el PR #16, commit 1e132ea; pendiente de integración de los PR #15 y #16.
-Ámbito: implementación de HU-06 y diseño de las historias siguientes. Los datos del campus son ficticios.
+Fecha: 26/11/2026, actualizado el 28/11/2026 para coincidir con `main` (HU-01 a HU-07 y HU-10 implementadas).
+Ámbito: lo implementado hasta HU-10 y el diseño de HU-08, HU-09, HU-11 y HU-12. Los datos del campus son ficticios.
 
 ## Términos
 
@@ -13,10 +13,10 @@ Fecha: 26/11/2026. Versión alineada con el PR #16, commit 1e132ea; pendiente de
 | Recorrido | Lugares y tramos ordenados que llevan del origen al destino; incluye distancia total. |
 | Barrera | Obstáculo observado que puede impedir el paso. Todavía no equivale a un cierre confirmado. |
 | Incidencia | Reporte asociado a un tramo. HU-06 añade identificador, descripción, estado REPORTADA y fecha. |
-| Validación | Decisión del gestor que confirma una barrera y cierra el tramo. Pendiente de HU-07. |
-| Rechazo | Decisión del gestor que descarta el reporte sin modificar el tramo. Pendiente de HU-07. |
+| Validación | Decisión del gestor que confirma una barrera y cierra el tramo. Implementada en HU-07. |
+| Rechazo | Decisión del gestor que descarta el reporte sin modificar el tramo. Implementado en HU-07. |
 | Resolución | Cierre del seguimiento de una incidencia validada. Pendiente de HU-09. |
-| Cierre temporal | Restricción programada con inicio y fin sobre una rampa. Diseño pendiente de HU-10. |
+| Cierre temporal | Restricción programada con inicio y fin sobre un tramo, vigente en [inicio, fin). Implementado en HU-10 (`CierreTemporal`). |
 | Grafo | Representación de lugares como nodos y tramos como conexiones ponderadas por metros. |
 | Ruta compatible | Recorrido que cumple preferencias y disponibilidad en todos sus tramos. |
 
@@ -35,9 +35,9 @@ Fecha: 26/11/2026. Versión alineada con el PR #16, commit 1e132ea; pendiente de
 2. Un tramo cerrado no se recomienda. Si no hay alternativa, se explica la ausencia de ruta.
 3. Reportar no cierra ni reabre un tramo. Solo crea una incidencia REPORTADA con fecha del servidor.
 4. El reporte exige descripción no vacía y un tramo existente. No se guardan reportes inválidos.
-5. El gestor podrá validar o rechazar una incidencia REPORTADA (HU-07). La validación cerrará el tramo.
+5. El gestor valida o rechaza una incidencia REPORTADA (HU-07) con `X-Rol: GESTOR`; sin el rol la API responde 403. Validar cierra el tramo. Otra transición responde 409.
 6. Solo se resolverá una incidencia VALIDADA (HU-09). No se reabrirá si queda otra validada pendiente.
-7. Un cierre temporal vigente también impedirá usar la rampa. Aunque una incidencia se resuelva, no debe ignorarse ese cierre (regla de convivencia propuesta para HU-10).
+7. Un cierre temporal vigente impide usar el tramo y deja de aplicar solo al pasar la fecha de fin (HU-10). Cuando exista HU-09, resolver una incidencia no debe ignorar ese cierre.
 8. Para HU-10 se propone intervalo [inicio, fin): el inicio está incluido y el fin excluido. El equipo debe acordar el caso inicio = fin; el backlog solo exige rechazar fin anterior al inicio.
 9. El rol X-Rol: GESTOR es una simulación académica de autorización para las operaciones futuras del gestor; no son cuentas reales.
 10. Se conservan los ocho lugares y once tramos. Los datos son ficticios y las rutas no certifican seguridad física.

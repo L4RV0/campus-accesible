@@ -1,6 +1,6 @@
 # Modelos de Ángel
 
-Fecha: 26/11/2026. Alineación: PR #16 (`1e132ea`) y su base HU-06 del PR #15 (`8ea9565`). Estos modelos se entregan para revisión; no implican que los PR estén integrados en main.
+Fecha: 26/11/2026, actualizados el 28/11/2026 para coincidir con `main` después de HU-07 y HU-10.
 
 ## Seis entregables
 
@@ -21,11 +21,11 @@ Los participantes se llaman **Visitante** y **Gestor de infraestructura**, igual
 
 | Actividad o concepto | Código / modelo correspondiente | Alcance |
 |---|---|---|
-| Registrar reporte | `IncidenciasController` → `IGestorIncidencias` / `GestorIncidencias.reportar` | API de HU-06 en PR #15 |
+| Registrar reporte | `IncidenciasController` → `IGestorIncidencias` / `GestorIncidencias.reportar` | Implementado (HU-06) |
 | Guardar incidencia | `IIncidenciaRepository` / `IncidenciaRepositoryEnMemoria` | En memoria |
 | Tramo existente | `IMapaRepository` / `MapaCampusEnMemoria.tramo` | Validación del reporte |
 | Pedir recorrido | `RutasController` → `IPlanificadorRutas` / `PlanificadorRutas.planificar` | Implementado |
-| Revisar / validar / rechazar | Gestor de infraestructura; transiciones de `EstadoIncidencia` | HU-07 pendiente |
+| Revisar / validar / rechazar | `IncidenciasController` → `GestorIncidencias.validar` / `rechazar` | Implementado (HU-07) |
 | Resolver / evaluar reapertura | Gestor de infraestructura; `RESUELTA` | HU-09 pendiente |
 
 El BPMN es un proceso objetivo, no una interfaz ya disponible: HU-06 tiene API, pero el formulario web de reportes y la gestión posterior no están implementados en esta versión. Las etiquetas de negocio del BPMN se vinculan al código mediante esta tabla.

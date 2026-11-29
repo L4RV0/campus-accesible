@@ -24,13 +24,13 @@ participant "IMapaRepository\n(MapaCampusEnMemoria)" as Mapa
 participant ManejadorErrores as Error
 Visitante -> Web : elige origen, destino y preferencia
 Web -> API : GET /api/recorridos
-API -> Plan : planificar(origen, destino, Preferencias)
+API -> Plan : planificar(origen, destino, Preferencias)\nen la fecha y hora de la consulta (Clock)
 Plan -> Mapa : lugar(origen), lugar(destino)
 Mapa --> Plan : lugares existentes
 loop búsqueda del camino mínimo
   Plan -> Mapa : tramos()
   Mapa --> Plan : tramos del campus
-  Plan -> Plan : filtrar: disponible() y preferencias.admite()
+  Plan -> Plan : filtrar: disponibleEn(ahora) y preferencias.admite()\n(cerrado por incidencia o por cierre temporal vigente)
 end
 alt existe recorrido compatible
   Plan --> API : Recorrido
